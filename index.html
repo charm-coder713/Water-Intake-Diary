@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Intake Diary</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>💧 Water Intake Diary</h1>
+        <p class="subtitle" id="today-date"></p>
+      </header>
+
+      <!-- Goal Setting -->
+      <section class="card goal-section">
+        <label for="goal-input">Daily Goal (glasses)</label>
+        <div class="goal-row">
+          <input type="number" id="goal-input" min="1" max="30" value="8" />
+          <button id="set-goal-btn">Set Goal</button>
+        </div>
+      </section>
+
+      <!-- Progress -->
+      <section class="card progress-section">
+        <div class="progress-label">
+          <span id="progress-text">0 / 8 glasses</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+        <p id="status-msg" class="status-msg"></p>
+      </section>
+
+      <!-- Cup Buttons -->
+      <section class="card cups-section">
+        <p class="section-label">Tap a cup to add water</p>
+        <div class="cups-grid" id="cups-grid"></div>
+      </section>
+
+      <!-- Actions -->
+      <section class="actions-row">
+        <button id="undo-btn" class="btn-secondary" disabled>↩ Undo</button>
+        <button id="reset-btn" class="btn-danger">🗑 Reset Today</button>
+      </section>
+
+      <!-- Today's Log -->
+      <section class="card log-section">
+        <h2>Today's Log</h2>
+        <ul id="log-list">
+          <li class="empty-log">No entries yet.</li>
+        </ul>
+      </section>
+
+      <!-- History -->
+      <section class="card history-section">
+        <h2>Daily History</h2>
+        <table id="history-table">
+          <thead>
+            <tr><th>Date</th><th>Glasses</th><th>Goal</th><th>Status</th></tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="4" class="empty-log">No history yet.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

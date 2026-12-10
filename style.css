@@ -1,0 +1,263 @@
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f0f8ff;
+  --surface:   #ffffff;
+  --border:    #d0e8f5;
+  --primary:   #1a8fe3;
+  --primary-h: #1470bb;
+  --danger:    #e05252;
+  --danger-h:  #c03a3a;
+  --secondary: #6c8fa8;
+  --text:      #1b2b3b;
+  --muted:     #5a7a8e;
+  --success:   #28a970;
+  --warn:      #e08c00;
+  --cup-empty: #cce8f7;
+  --cup-full:  #1a8fe3;
+  --radius:    10px;
+  --shadow:    0 2px 10px rgba(26, 143, 227, 0.10);
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+}
+
+/* ─── Layout ──────────────────────────────────────────────── */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+
+/* ─── Header ──────────────────────────────────────────────── */
+header {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+header h1 { font-size: 1.85rem; color: var(--primary); letter-spacing: -0.3px; }
+.subtitle  { color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
+
+/* ─── Goal Section ────────────────────────────────────────── */
+.goal-section label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.goal-row {
+  display: flex;
+  gap: 10px;
+}
+.goal-row input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.goal-row input:focus { border-color: var(--primary); }
+.goal-row button,
+#set-goal-btn {
+  padding: 9px 22px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.goal-row button:hover { background: var(--primary-h); }
+
+/* ─── Progress ────────────────────────────────────────────── */
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+.progress-bar-track {
+  width: 100%;
+  height: 18px;
+  background: var(--cup-empty);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+.progress-bar-fill.complete { background: var(--success); }
+
+.status-msg {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  min-height: 1.4em;
+  text-align: center;
+}
+.status-msg.goal-met    { color: var(--success); }
+.status-msg.halfway     { color: var(--warn); }
+
+/* ─── Cups Grid ───────────────────────────────────────────── */
+.section-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.cups-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cup-btn {
+  width: 56px;
+  height: 64px;
+  border: 2px solid var(--cup-full);
+  border-radius: 8px;
+  background: var(--cup-empty);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: background 0.22s, transform 0.12s;
+  position: relative;
+  padding: 0;
+}
+.cup-btn:hover { transform: scale(1.08); background: #b3daef; }
+.cup-btn.filled {
+  background: var(--cup-full);
+  border-color: var(--primary-h);
+  color: #fff;
+}
+.cup-btn .cup-num {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cup-btn.filled .cup-num { color: rgba(255,255,255,0.85); }
+
+/* ─── Actions Row ─────────────────────────────────────────── */
+.actions-row {
+  display: flex;
+  gap: 12px;
+}
+.btn-secondary,
+.btn-danger {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, opacity 0.18s;
+}
+.btn-secondary { background: #e8f4fb; color: var(--secondary); }
+.btn-secondary:hover:not(:disabled) { background: #d0e8f7; }
+.btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-danger { background: #fdeaea; color: var(--danger); }
+.btn-danger:hover { background: #f8d0d0; }
+
+/* ─── Log List ────────────────────────────────────────────── */
+.log-section h2,
+.history-section h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+#log-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+#log-list li {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#log-list li::before { content: "💧"; font-size: 0.85rem; }
+.empty-log { color: var(--muted) !important; font-style: italic; }
+.empty-log::before { content: "" !important; }
+
+/* ─── History Table ───────────────────────────────────────── */
+#history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+#history-table th {
+  text-align: left;
+  padding: 7px 10px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1.5px solid var(--border);
+}
+#history-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+#history-table tr:last-child td { border-bottom: none; }
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badge-met  { background: #d4f4e8; color: #1a7a52; }
+.badge-miss { background: #fdeaea; color: #b03030; }
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 400px) {
+  header h1 { font-size: 1.45rem; }
+  .cup-btn  { width: 48px; height: 56px; font-size: 1.3rem; }
+}
